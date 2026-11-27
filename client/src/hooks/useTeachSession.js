@@ -68,6 +68,7 @@ export function useTeachSession() {
   const [finishing, setFinishing] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [topic, setTopic] = useState('');
+  const [language, setLanguage] = useState('English');
   const [persona, setPersona] = useState('peer');
   const [micHint, setMicHint] = useState('');
   const [disconnected, setDisconnected] = useState(false);
@@ -167,6 +168,7 @@ export function useTeachSession() {
     live.ended = false;
     live.ready = false;
     setTopic(t);
+    setLanguage(language);
     setPersona(p);
     // Wait for the browser's permission prompt, but never forever: after a timeout continue with typing.
     const pending = requestMicrophone(localStorage.getItem(CONFIG.storage.micKey) || '');
@@ -330,7 +332,7 @@ export function useTeachSession() {
 
   return {
     phase, messages, status, mood: status.mode, error, reportData, muted, micOK,
-    starting, finishing, elapsed, topic, persona, meterRef, micHint, disconnected, echoGuard, toggleEchoGuard, micDevices, micLabel, micId, changeMic,
+    starting, finishing, elapsed, topic, language, persona, meterRef, micHint, disconnected, echoGuard, toggleEchoGuard, micDevices, micLabel, micId, changeMic,
     start, sendText, toggleMute, finish, reset,
   };
 }

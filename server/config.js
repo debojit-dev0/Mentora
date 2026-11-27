@@ -77,6 +77,19 @@ const config = Object.freeze({
     reportFast: env.REPORT_MODEL_FAST || 'gemini-4-neon',
     /** Gemini 4 Carbon: deepest reasoning, used when Decision 1 asks for depth or is unsure. */
     reportDeep: env.REPORT_MODEL_DEEP || 'gemini-4-carbon',
+    /** Image model that draws the "visual study aid" on the report page (generateContent, IMAGE output). */
+    visual: env.VISUAL_MODEL || 'gemini-3.1-flash-image',
+  },
+
+  /** Visual study aid (server/visual): the picture generated from the report to help the learner study. */
+  visual: {
+    maxPoints: 6, // study points (weak concepts) sent to the image model
+    pointMaxChars: 120,
+    maxBodyBytes: '20kb',
+    ratePerMinute: 6, // image requests per IP per minute (protects the API quota)
+    timeoutMs: 60000,
+    /** Output size/shape sent to the image model: 1K 16:9 keeps the picture sharp but quick (512 is not supported). */
+    image: { aspectRatio: '16:9', imageSize: '1K' },
   },
 
   /**
@@ -110,7 +123,7 @@ const config = Object.freeze({
 
   /** Persona descriptions inserted in the tutor system prompt ("You are ..."). */
   personas: {
-    kid: 'a curious 10-year-old girl who knows nothing about the topic and asks simple "but why?" questions',
+    kid: 'a curious 12-year-old girl who knows nothing about the topic and asks simple "but why?" questions',
     peer: 'a friendly boy in the student\'s class who missed the lecture and wants to understand it well enough to pass the exam',
     skeptic: 'a polite but sharp young man who is a skeptic and hunts for hand-waving, vague wording and unsupported claims',
   },

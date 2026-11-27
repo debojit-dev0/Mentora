@@ -11,7 +11,7 @@ the architecture, the protocol and the guidelines followed.
 ## Run locally
 
 ```bash
-cd Mentora
+cd teach-it-back-app
 cp .env.example .env        # then put your key in .env (get one at https://aistudio.google.com/apikey)
 npm install
 npm run build               # builds the React client into client/dist

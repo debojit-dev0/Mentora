@@ -5,6 +5,7 @@
  * Builds the Express application that serves:
  *   - GET /healthz : a tiny JSON health check (also reports the models in use). Used by
  *                    Cloud Run and for quick debugging.
+ *   - POST /api/visual : the report page's picture (study diagram from the image model), see visual/routes.js.
  *   - /api/admin/* : the admin panel API (login, list, read, delete, CSV export), see admin/routes.js.
  *   - the built React client (client/dist) as static files, with an index.html fallback so the
  *     single-page app loads on any path.
@@ -23,6 +24,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import config from '../config.js';
 import { createAdminRouter } from '../admin/routes.js';
+import { createVisualRouter } from '../visual/routes.js';
 import { traced } from '../logger.js';
 
 /**
@@ -33,6 +35,7 @@ export const createApp = traced('createApp', function createApp() {
   const app = express();
   app.set('trust proxy', true); // behind Cloud Run's proxy: req.ip is the real client address
   app.use('/api/admin', createAdminRouter());
+  app.use('/api/visual', createVisualRouter());
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
   app.get('/healthz', (_req, res) => res.json({ ok: true, models: config.models }));
 

@@ -8,6 +8,7 @@
  *   3. Concept map: one card per concept, problems first, with evidence and fix.
  *   4. Misconceptions to fix  |  Study next  (two columns on wide screens).
  *   5. Practice questions.
+ *   5b. Visual study aid: a button that asks the Gemini image model to draw a diagram of the topic.
  *   6. How it was analysed (models, routing reason, confidence), and a note that the report was saved for faculty.
  *   7. Actions: teach another topic, copy the study plan.
  *
@@ -24,14 +25,15 @@ import { CONFIG } from '../../config.js';
 import { copyText, countByStatus, sortConcepts, studyPlanText } from '../../lib/format.js';
 import { traced } from '../../lib/logger.js';
 import { Icon } from '../common/Icon.jsx';
+import { VisualAid } from './VisualAid.jsx';
 import { AnalysisNote, ConceptCard, ListSection, ScoreCard } from './ReportParts.jsx';
 
 /**
  * Renders the report (or the "no report" message).
- * @param {{data: {report: object|null, message?: string, saved?: boolean}, onAgain: () => void, onToast: (text: string) => void}} props Report payload from the server, a handler to start over and a toast function.
+ * @param {{data: {report: object|null, message?: string, saved?: boolean}, topic: string, language: string, onAgain: () => void, onToast: (text: string) => void}} props Report payload from the server, the topic taught, the learner's language, a handler to start over and a toast function.
  * @returns {JSX.Element} The report screen.
  */
-export function ReportScreen({ data, onAgain, onToast }) {
+export function ReportScreen({ data, topic, language, onAgain, onToast }) {
   const ref = useRef(null);
   useEffect(() => { ref.current?.focus({ preventScroll: false }); }, []);
   const { report, message, saved } = data;
@@ -71,6 +73,7 @@ export function ReportScreen({ data, onAgain, onToast }) {
         <div className="card"><ListSection title="Study next" icon="book" items={report.study_next} /></div>
       </div>
       <div className="card"><ListSection title="Practice questions" icon="q" items={report.practice_questions} numbered /></div>
+      <div className="card"><VisualAid topic={topic} language={language} report={report} /></div>
       <AnalysisNote meta={report.meta} />
       {saved && <p className="saved-note" role="status"><Icon name="check" />{CONFIG.copy.savedNote}</p>}
       <div className="actions">

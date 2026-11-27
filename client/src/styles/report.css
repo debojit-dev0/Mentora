@@ -68,3 +68,11 @@
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 
 .saved-note { display: flex; align-items: center; gap: 8px; color: var(--ok); font-weight: 500; font-size: 15px; }
+
+/* Visual study aid (components/report/VisualAid.jsx) */
+.visual-aid .visual-img { width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--bd); background: #fff; margin: 12px 0; display: block; }
+.visual-aid .actions { margin-top: 12px; }
+.visual-aid .lede { max-width: none; }
+.visual-aid a.btn { text-decoration: none; }
+.visual-aid .visual-wait { display: flex; align-items: center; gap: 10px; color: var(--mut); font-size: 15px; margin: 10px 0; }
+.visual-aid .visual-wait .spin { flex: none; }

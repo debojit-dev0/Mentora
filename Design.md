@@ -141,7 +141,7 @@ API key only in `.env` / environment, never logged and never sent to the browser
 
 | Student | Persona | Voice | Gender |
 |---|---|---|---|
-| Payel | curious 10-year-old girl | `Aoede` | female (the only girl voice) |
+| Payel | curious 12-year-old girl | `Aoede` | female (the only girl voice) |
 | Debojit | friendly classmate (boy) | `Puck` | male |
 | Ravi | sharp skeptic (young man) | `Charon` | male, deeper |
 
@@ -212,3 +212,15 @@ Server env vars: `GEMINI_API_KEY`, `PORT`, `LIVE_MODEL`, `DECISIONS_MODEL`, `REP
 Problem reported in testing: sometimes the student answered words the learner never said (room noise or the student's own voice leaking from laptop speakers back into the mic), and sometimes the student's voice overlapped the learner's.
 
 Fix: `client/src/lib/audio/noiseGate.js`. Each 64 ms mic frame is sent as-is only when its loudness is above a threshold (`CONFIG.audio.gate`); otherwise a same-length frame of silence is sent, so Gemini's voice-activity detection keeps a continuous stream and still detects the end of a turn. While the student is speaking (and 450 ms after), a higher threshold is used so only the learner clearly talking over it counts as an interruption. A 700 ms hang-over and a 4-frame pre-roll keep word endings and first syllables. Headphones remain the most reliable fix; the gate cannot remove loud echo.
+
+## 8d. Visual study aid (picture on the report page)
+
+Idea: after the report, the learner can see the topic as a picture. The report page ends with a "See it as a picture" card; the button calls `POST /api/visual` (`server/visual/`), which asks the Gemini image model (`config.models.visual`, default `gemini-3.1-flash-image`, env `VISUAL_MODEL`) to draw ONE simple whiteboard-style diagram of the topic, including the concepts the report found wrong, missing or shaky.
+
+- It is on demand and separate from the report, so a slow or failed image never delays the report (about 10 s; errors show a friendly message and "Try again").
+- Prompt (`server/visual/prompt.js`): one uncluttered diagram, at most 5 labelled boxes of 1-3 words, correct spelling, white space, labels in the learner's language. A first, busier prompt produced duplicated halves and misspelled labels, which is why the prompt is strict.
+- Protection: 20 kB body limit, 6 pictures per minute per IP, 60 s timeout. Settings live in `config.visual`.
+- Client: `client/src/components/report/VisualAid.jsx` and `lib/visualApi.js`; the picture can be saved as an image or redrawn.
+- Logged like every GenAI call (model, prompt, usage; image bytes stripped).
+
+Speed (added after testing): measured per picture with the same prompt: gemini-3.1-flash-lite-image about 4 s but with typos and stray text; gemini-3.1-flash-image about 7 s and clean; gemini-nano-banana-2.1 about 18 s. We keep the clean `gemini-3.1-flash-image` (switch with VISUAL_MODEL) and hide the wait instead: the picture starts drawing automatically as soon as the report appears, 16:9 at 1K (512 is not supported by these models).

@@ -70,7 +70,7 @@ function PublicApp({ theme, onToggleTheme: toggle }) {
         <main id="main">
           {session.phase === 'setup' && <SetupScreen starting={session.starting} onStart={session.start} />}
           {session.phase === 'session' && <SessionScreen session={session} />}
-          {session.phase === 'report' && session.reportData && <ReportScreen data={session.reportData} onAgain={session.reset} onToast={showToast} />}
+          {session.phase === 'report' && session.reportData && <ReportScreen data={session.reportData} topic={session.topic} language={session.language} onAgain={session.reset} onToast={showToast} />}
         </main>
       </div>
       <div className={`toast ${toast ? 'show' : ''}`} role="status">{toast}</div>

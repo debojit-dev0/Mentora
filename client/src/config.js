@@ -77,6 +77,11 @@ export const CONFIG = Object.freeze({
 
   limits: { nameMaxChars: 60 },
 
+  visual: {
+    maxPoints: 6, // weak concepts sent along so the picture emphasises them
+    errorText: 'Could not create the picture. Please try again.',
+  },
+
   copy: {
     savedNote: 'Your report was saved for your faculty.',
   },
