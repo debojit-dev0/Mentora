@@ -1,0 +1,56 @@
+/**
+ * SETUP SCREEN STYLES
+ * ===================
+ *
+ * Layout and details of the first screen:
+ *
+ *  - two columns on wide screens (headline + facts on the left, the form card on the right), a
+ *    single column on phones with the headline first;
+ *  - the big headline (Rubik 800) with the blue "Yet." accent;
+ *  - the "facts" row of three small icon labels;
+ *  - the persona picker: three outlined cards, each with a character illustration on a tinted
+ *    background. The native radio input is visually hidden but keeps keyboard/screen-reader
+ *    behaviour; the selected card is lifted with a hard shadow and shows a check mark.
+ *
+ * Use cases
+ * ---------
+ *  - Making the choice of "who to teach" the most visual, memorable part of the product.
+ */
+.setup { display: grid; gap: 34px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) { .setup { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; padding-top: 18px; } }
+
+.setup h1 { font-weight: 800; font-size: clamp(36px, 6.4vw, 66px); line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 18px; text-wrap: balance; }
+.setup h1 .yet { color: var(--blue); }
+.facts { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.facts li { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 2px solid var(--bd); border-radius: 99px; background: var(--card); font-weight: 500; font-size: 15px; }
+
+/* persona picker */
+.persona-field legend { padding: 0; margin-bottom: 10px; }
+.persona-grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .persona-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.persona-card { position: relative; display: block; margin: 0; cursor: pointer; }
+.persona-card input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.persona-body { position: relative; display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 10px 12px; border: 2px solid var(--bd); border-radius: 16px; background: var(--tint-peer); transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease); }
+@media (min-width: 560px) { .persona-body { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; padding: 12px 10px 14px; } }
+.persona-body[data-persona='kid'] { background: var(--tint-kid); }
+.persona-body[data-persona='peer'] { background: var(--tint-peer); }
+.persona-body[data-persona='skeptic'] { background: var(--tint-skeptic); }
+.persona-art { grid-row: span 3; width: 78px; }
+@media (min-width: 560px) { .persona-art { grid-row: auto; width: 96px; } }
+.persona-art .student { width: 100%; height: auto; }
+.persona-body b { font-size: 18px; line-height: 1.1; }
+.persona-role { font-size: 13px; font-weight: 600; color: var(--mut); }
+.persona-body small { font-size: 13.5px; line-height: 1.3; color: var(--mut); }
+.persona-tick { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: var(--blue-ink); display: none; place-items: center; border: 2px solid var(--bd); }
+.persona-tick svg { width: 16px; height: 16px; }
+.persona-card input:checked + .persona-body { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--sh); }
+.persona-card input:checked + .persona-body .persona-tick { display: grid; }
+.persona-card input:focus-visible + .persona-body { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Crop the character to head and shoulders inside the picker card. */
+.persona-art .student { overflow: hidden; border-radius: 12px; }
+
+/* privacy note under the name field */
+.setup-form .help { line-height: 1.4; }
+
+.perm-hint { color: var(--ink); background: var(--soft); border-radius: 10px; padding: 10px 12px; }

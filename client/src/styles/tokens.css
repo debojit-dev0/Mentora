@@ -1,0 +1,70 @@
+:root {
+  --bg: #f4f1ff;
+  --card: #ffffff;
+  --ink: #1a1040;
+  --ink-fixed: #141a2e;
+  --mut: #5b5589;
+  --soft: #e6e0fa;
+  --bd: #1a1040;
+  --sh: #1a1040;
+
+  --blue: #5b3fe0;
+  --blue-ink: #ffffff;
+  --yellow: #ffc93c;
+  --pink: #ff7a9a;
+  --green: #17b37e;
+
+  --ok: #0e7a55;
+  --warn: #8a5700;
+  --bad: #c0262d;
+  --none: #5b5589;
+  --ok-bg: #dcf4e9;
+  --warn-bg: #fff0c4;
+  --bad-bg: #ffe0e1;
+  --none-bg: #ebe8de;
+  --on-status: #ffffff;
+
+  --user-bg: #e6e0ff;
+  --ai-bg: #ffe9f1;
+
+  --stage-kid: #ffd25e;
+  --stage-peer: #a9bcff;
+  --stage-skeptic: #8fe3be;
+  --tint-kid: #ffedb0;
+  --tint-peer: #dbe3ff;
+  --tint-skeptic: #d2f3e5;
+
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r: 18px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0a0720;
+  --card: #15113a;
+  --ink: #f3efff;
+  --mut: #b4acdb;
+  --soft: #241c57;
+  --bd: #4b3d9e;
+  --sh: #03010c;
+
+  --blue: #9b86ff; /* light violet: dark text on it is 6.5:1 (white on the old #7c5cff was only 4.35:1) */
+  --blue-ink: #0a0720;
+
+  --ok: #6bdda5;
+  --warn: #ffc65c;
+  --bad: #ff9088;
+  --none: #b4acdb;
+  --ok-bg: #16352a;
+  --warn-bg: #3a2e14;
+  --bad-bg: #3e1e21;
+  --none-bg: #2a2360;
+  --on-status: #0a0720;
+
+  --user-bg: #2b2570;
+  --ai-bg: #3b2457;
+
+  --tint-kid: #43284f;
+  --tint-peer: #232a6b;
+  --tint-skeptic: #1f3d52;
+}

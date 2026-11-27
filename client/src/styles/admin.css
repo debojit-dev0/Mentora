@@ -1,0 +1,72 @@
+/**
+ * ADMIN PANEL STYLES
+ * ==================
+ *
+ * Styles for the /admin screens, built from the same tokens and components as the student app:
+ *
+ *  - `.admin-login`  : the centred sign-in card.
+ *  - `.admin-head`   : page title with the action buttons (refresh, export, sign out, back, delete).
+ *  - `.stats`        : four stat cards (sessions, reports, learners, average score).
+ *  - `.filters`      : the search / status / language / sort controls in a responsive grid.
+ *  - `.sessions`     : the sessions table. On phones each row turns into a stacked card using the
+ *                      `data-label` attribute of every cell, so nothing needs horizontal scrolling.
+ *  - `.status-pill`, `.score-pill` : small coloured labels (status is also written in words).
+ *  - `.facts-grid`   : the key facts of one session (learner, topic, student, language, date ...).
+ *  - `.admin-transcript` : the scrollable conversation inside the detail view.
+ *
+ * Use cases
+ * ---------
+ *  - Keeping the admin screens visually consistent with the rest of Mentora.
+ */
+.admin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.admin h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.admin-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.admin-actions .btn, .admin-head > .btn { min-height: 46px; padding: 0 16px; font-size: 15px; }
+svg.flip { transform: scaleX(-1); }
+
+.admin-login { max-width: 460px; margin: 20px auto 0; display: grid; gap: 14px; }
+.admin-login h1 { font-size: 30px; }
+
+.stats { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat { background: var(--card); border: 2px solid var(--bd); border-radius: var(--r); box-shadow: 4px 4px 0 var(--sh); padding: 14px 18px; display: grid; gap: 2px; }
+.stat b { font-size: clamp(30px, 5vw, 42px); font-weight: 800; line-height: 1; color: var(--blue); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; color: var(--mut); font-weight: 500; }
+
+.filters { display: grid; gap: 4px 16px; grid-template-columns: minmax(0, 1fr); padding-bottom: 6px; }
+@media (min-width: 760px) { .filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } }
+.filters .field { margin-bottom: 14px; }
+
+.empty-admin { text-align: center; color: var(--mut); padding: 30px 20px; }
+
+.table-wrap { padding: 8px; overflow-x: auto; }
+table.sessions { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.sessions th { text-align: left; font-size: 13px; font-weight: 600; color: var(--mut); padding: 10px 12px; border-bottom: 2px solid var(--soft); white-space: nowrap; }
+table.sessions td { padding: 12px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+table.sessions td small { display: block; color: var(--mut); font-size: 13px; }
+table.sessions tbody tr { cursor: pointer; }
+table.sessions tbody tr:hover, table.sessions tbody tr:focus-visible { background: var(--soft); outline-offset: -3px; }
+
+.score-pill { display: inline-block; min-width: 40px; text-align: center; padding: 2px 10px; border-radius: 99px; background: var(--blue); color: var(--blue-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.status-pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--none-bg); color: var(--none); }
+.status-pill.s-completed { background: var(--ok-bg); color: var(--ok); }
+.status-pill.s-no_report { background: var(--warn-bg); color: var(--warn); }
+.status-pill.s-incomplete { background: var(--bad-bg); color: var(--bad); }
+
+@media (max-width: 759px) {
+  table.sessions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.sessions, table.sessions tbody, table.sessions tr, table.sessions td { display: block; width: 100%; }
+  table.sessions tr { border: 2px solid var(--soft); border-radius: 14px; margin-bottom: 10px; padding: 6px 4px; }
+  table.sessions td { border: 0; padding: 6px 10px; display: flex; justify-content: space-between; gap: 12px; }
+  table.sessions td::before { content: attr(data-label); font-weight: 600; color: var(--mut); font-size: 13px; }
+  table.sessions td small { display: inline; margin-left: 6px; }
+}
+
+.facts-card { display: grid; gap: 14px; }
+.facts-grid { display: grid; gap: 12px 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+@media (min-width: 760px) { .facts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.facts-grid dt { font-size: 13px; font-weight: 600; color: var(--mut); }
+.facts-grid dd { margin: 2px 0 0; font-weight: 500; overflow-wrap: anywhere; }
+.admin-transcript .log { max-height: 420px; }
+.admin .report { display: grid; gap: 20px; }

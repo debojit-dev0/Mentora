@@ -1,0 +1,77 @@
+/**
+ * SESSION SCREEN STYLES
+ * =====================
+ *
+ * Styles for the live teaching screen:
+ *
+ *  - `.stage`   : the coloured "room" of the student (colour per persona via data-persona) with the
+ *                 topic sticker, timer, speech bubble, character and the "You:" caption. Colours on
+ *                 the stage are fixed (not theme variables) because the illustration is drawn on it
+ *                 and must look identical in light and dark mode.
+ *  - `.bubble`  : comic-style speech bubble with a tail pointing at the character; three bouncing
+ *                 dots while waiting.
+ *  - `.callbar` : mute and finish buttons, including the 5-bar mic level meter driven by --amp.
+ *  - `.convo`   : the transcript card (chat bubbles for both speakers) and typing box.
+ *
+ * Responsive: stacked on phones (stage first, then conversation), side by side from 960 px.
+ *
+ * Use cases
+ * ---------
+ *  - The 1-3 minutes during which the student explains a topic by voice.
+ */
+.session { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) { .session { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
+
+.stage { --stage: var(--stage-peer); position: relative; display: flex; flex-direction: column; min-height: 470px; padding: 16px 16px 14px; background: var(--stage); color: #141a2e; border: 2px solid var(--ink-fixed); border-radius: 22px; box-shadow: 5px 5px 0 var(--sh); overflow: hidden; }
+.stage[data-persona='kid'] { --stage: var(--stage-kid); }
+.stage[data-persona='peer'] { --stage: var(--stage-peer); }
+.stage[data-persona='skeptic'] { --stage: var(--stage-skeptic); }
+.stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: rgba(20, 26, 46, 0.12); pointer-events: none; }
+
+.stage-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sticker { display: inline-flex; flex-direction: column; max-width: 75%; padding: 6px 12px; background: #fff; border: 2px solid var(--ink-fixed); border-radius: 12px; line-height: 1.2; }
+.sticker small { font-size: 13px; font-weight: 600; color: #566079; text-transform: uppercase; letter-spacing: 0.06em; }
+.sticker b { font-size: 16px; overflow-wrap: anywhere; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; padding: 4px 10px; background: rgba(255, 255, 255, 0.7); border-radius: 99px; border: 2px solid var(--ink-fixed); }
+
+.bubble { position: relative; margin: 16px 4px 20px; padding: 12px 16px; min-height: 66px; background: #fff; color: #141a2e; border: 2px solid var(--ink-fixed); border-radius: 18px; font-size: 18px; font-weight: 500; line-height: 1.4; display: grid; align-items: center; }
+.bubble::after { content: ''; position: absolute; left: 50%; bottom: -11px; width: 18px; height: 18px; background: #fff; border-right: 2px solid var(--ink-fixed); border-bottom: 2px solid var(--ink-fixed); transform: translateX(-50%) rotate(45deg); }
+.dots { display: flex; gap: 6px; justify-content: center; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #141a2e; animation: hop 1s infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+
+.character { width: min(230px, 62%); margin: 0 auto; position: relative; z-index: 1; }
+.you-said { position: relative; z-index: 1; margin-top: auto; padding: 8px 12px; background: rgba(255, 255, 255, 0.78); border-radius: 12px; border: 2px solid var(--ink-fixed); font-size: 15px; min-height: 44px; max-height: 66px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #141a2e; }
+.you-said span { color: #3d4660; }
+
+.callbar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.callbar .btn { flex: 1 1 180px; }
+
+.meter { display: inline-flex; align-items: center; gap: 3px; height: 22px; margin-left: 2px; }
+.meter i { width: 4px; height: 20px; border-radius: 2px; background: currentColor; transform: scaleY(calc(0.18 + var(--amp, 0) * var(--k))); transition: transform 0.08s linear; }
+.meter.is-muted i { transform: scaleY(0.18); opacity: 0.4; }
+
+.convo { display: flex; flex-direction: column; min-height: 420px; }
+@media (min-width: 960px) { .convo { height: 600px; } }
+.convo-title { font-size: 18px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.convo-title span { font-size: 13px; font-weight: 500; color: var(--mut); }
+.log { flex: 1; min-height: 160px; max-height: min(52vh, 420px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 4px 8px 0; }
+.empty { margin: auto; text-align: center; color: var(--mut); max-width: 28ch; }
+.msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; border: 2px solid var(--bd); animation: pop 0.25s var(--ease); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg .who { font-size: 13px; font-weight: 600; color: var(--mut); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.msg.user { align-self: flex-end; background: var(--user-bg); border-bottom-right-radius: 4px; }
+.msg.model { align-self: flex-start; background: var(--ai-bg); border-bottom-left-radius: 4px; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+.compose { display: flex; gap: 10px; margin-top: 12px; }
+.compose input { flex: 1; }
+
+.callbar .echoguard { flex: 1 1 100%; min-height: 44px; font-size: 14px; }
+
+.micpick { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.micpick label { margin: 0; font-size: 14px; white-space: nowrap; }
+.micpick select { min-height: 44px; font-size: 14px; }
+
+.stage-col .tip { margin: 12px 2px 0; font-size: 13.5px; }
+.you-said.is-warning { background: var(--yellow); }

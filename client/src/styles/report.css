@@ -1,0 +1,70 @@
+/**
+ * REPORT SCREEN STYLES
+ * ====================
+ *
+ * Styles for the knowledge-gap report, designed to read like a teacher's marked-up page:
+ *
+ *  - `.score-card`   : very large score number, headline, a stacked status bar and a tally.
+ *  - `.concept`      : concept cards with a thick coloured left edge (solid dashed for "not
+ *                      covered"), a round status mark with an icon, a badge with the status in
+ *                      words, the evidence as a quotation and the fix with an arrow. Status is
+ *                      therefore conveyed by icon + text + colour, never colour alone.
+ *  - `.rlist`        : plain and numbered lists (strengths, misconceptions, study next, practice).
+ *  - `.note`         : the dashed "How this was analysed" transparency box.
+ *  - `.two`          : two columns on wide screens.
+ * Cards enter with a short staggered rise animation (delay set inline per concept).
+ *
+ * Use cases
+ * ---------
+ *  - Scanning in seconds what is wrong or shaky first (problems are sorted to the top).
+ */
+.report { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; outline: none; overflow-wrap: anywhere; }
+.empty-report { text-align: center; padding: 40px 22px; display: grid; gap: 16px; justify-items: center; }
+.empty-report h2 { font-size: 30px; font-weight: 800; }
+
+.score-card { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 720px) { .score-card { grid-template-columns: auto minmax(0, 1fr); gap: 30px; } }
+.score-num { font-size: clamp(76px, 14vw, 112px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--blue); }
+.score-num small { font-size: 0.3em; letter-spacing: 0; color: var(--mut); font-weight: 600; margin-left: 4px; }
+.score-text h2 { font-size: clamp(22px, 3.4vw, 30px); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.bar { display: flex; height: 16px; border: 2px solid var(--bd); border-radius: 99px; overflow: hidden; margin: 16px 0 12px; background: var(--soft); }
+.bar i { display: block; height: 100%; }
+.bar .s-solid { background: var(--ok); } .bar .s-shaky { background: var(--warn); } .bar .s-wrong { background: var(--bad); } .bar .s-missing { background: var(--none); }
+.tally { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14.5px; }
+.tally li { display: inline-flex; align-items: center; gap: 6px; }
+.t-solid { color: var(--ok); } .t-shaky { color: var(--warn); } .t-wrong { color: var(--bad); } .t-missing { color: var(--none); }
+
+.rsec h3 { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.rsec h3 svg { width: 24px; height: 24px; color: var(--blue); }
+.two { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+.concept-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .concept-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.concept { border: 2px solid var(--soft); border-left-width: 8px; border-radius: 14px; padding: 14px 16px; background: var(--bg); opacity: 0; transform: translateY(10px); animation: rise 0.45s var(--ease) forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.concept.st-solid { border-left-color: var(--ok); } .concept.st-shaky { border-left-color: var(--warn); }
+.concept.st-wrong { border-left-color: var(--bad); } .concept.st-missing { border-left-color: var(--none); }
+.concept-top { display: flex; align-items: center; gap: 10px; }
+.concept-top b { font-weight: 600; line-height: 1.25; }
+.mark { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--on-status); background: var(--none); }
+.mark svg { width: 16px; height: 16px; stroke-width: 2.6; }
+.st-solid .mark { background: var(--ok); } .st-shaky .mark { background: var(--warn); } .st-wrong .mark { background: var(--bad); }
+.badge { margin-left: auto; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--none-bg); color: var(--none); }
+.st-solid .badge { background: var(--ok-bg); color: var(--ok); } .st-shaky .badge { background: var(--warn-bg); color: var(--warn); } .st-wrong .badge { background: var(--bad-bg); color: var(--bad); }
+.concept blockquote { margin: 10px 0 0; padding-left: 12px; border-left: 3px solid var(--soft); color: var(--mut); font-size: 15px; font-style: italic; }
+.fix { display: flex; gap: 8px; margin-top: 10px; font-size: 15px; }
+.fix svg { color: var(--blue); margin-top: 3px; width: 18px; height: 18px; }
+
+.rlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: n; }
+.rlist li { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 2px solid var(--soft); }
+.rlist li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); margin-top: 9px; flex: none; }
+.rlist.numbered li::before { counter-increment: n; content: counter(n); width: 26px; height: 26px; margin-top: 1px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--blue-ink); }
+.rlist.numbered li::before { background: var(--blue); border-radius: 50%; }
+
+.note { border: 2px dashed var(--bd); border-radius: 14px; padding: 14px 18px; color: var(--mut); font-size: 15px; display: grid; gap: 6px; }
+.note h3 { font-size: 15px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.note b { color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+.saved-note { display: flex; align-items: center; gap: 8px; color: var(--ok); font-weight: 500; font-size: 15px; }

@@ -1,0 +1,101 @@
+/**
+ * BASE STYLES
+ * ===========
+ *
+ * Global reset and the shared building blocks used by every screen:
+ *
+ *  - page, layout container and top bar (brand + theme toggle),
+ *  - typography for headings, lede text and help text,
+ *  - buttons (.btn primary / ghost / dark, 52 px high, 44 px minimum touch target),
+ *  - icon buttons, form fields, chips, cards, error banners, spinner, toast,
+ *  - accessibility helpers: visible focus rings, skip link, visually-hidden text and
+ *    `prefers-reduced-motion` (all animation is effectively disabled for those users).
+ *
+ * Mobile first: everything here works from 360 px wide upward; screen-specific stylesheets add
+ * the wide-screen layouts.
+ *
+ * Use cases
+ * ---------
+ *  - Keeping buttons, inputs and cards identical on all three screens.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--font);
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 10px; z-index: 99; }
+.skip:focus { left: 12px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- layout + header ---------- */
+.app { max-width: 1080px; margin: 0 auto; padding: 14px 20px 80px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; padding: 8px 12px 8px 18px; background: #0a0720; color: #f3efff; border: 2px solid var(--bd); border-radius: 22px; box-shadow: 4px 4px 0 var(--sh); }
+.topbar .brand { color: #f3efff; }
+.topbar .brand-tag { color: #cfc6ff; }
+.brand-logo { display: block; height: clamp(56px, 11vw, 88px); width: auto; max-width: 100%; }
+.brand { min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 52px; background: none; border: 0; padding: 0; text-align: left; color: var(--ink); }
+.brand-icon-wrap { display: block; flex: none; overflow: hidden; border-radius: 22%; box-shadow: 0 0 0 2px var(--bd); }
+.brand-icon-wrap img { display: block; width: 100%; height: 100%; }
+svg.brand-icon { border-radius: 22%; box-shadow: 0 0 0 2px var(--bd); display: block; }
+.brand-text { display: flex; flex-direction: column; gap: 2px; }
+.brand-name { font: 800 clamp(26px, 5vw, 34px)/1 var(--font); letter-spacing: -0.02em; }
+.brand-tag { display: inline-flex; align-items: center; gap: 8px; font: italic 600 14px/1.2 var(--font); color: var(--mut); }
+.brand-tag .bar { display: inline-block; width: 20px; height: 5px; border-radius: 99px; }
+.brand-tag .bar.l { background: linear-gradient(90deg, #3b5bff, #a66cff); }
+.brand-tag .bar.r { background: linear-gradient(90deg, #a66cff, #36b6ff); }
+@media (max-width: 480px) { .brand-tag .bar { display: none; } }
+.iconbtn { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--bd); background: var(--card); display: grid; place-items: center; box-shadow: 3px 3px 0 var(--sh); transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease); }
+.iconbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sh); }
+.iconbtn.send { background: var(--blue); color: var(--blue-ink); width: 48px; height: 48px; }
+
+/* ---------- type ---------- */
+.lede { font-size: clamp(17px, 2.3vw, 20px); color: var(--mut); max-width: 44ch; }
+.help { font-size: 14px; color: var(--mut); margin-top: 10px; }
+
+/* ---------- card ---------- */
+.card { min-width: 0; background: var(--card); border: 2px solid var(--bd); border-radius: var(--r); box-shadow: 5px 5px 0 var(--sh); padding: 22px; }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border: 2px solid var(--bd); border-radius: 14px; font-weight: 600; font-size: 16px; box-shadow: 4px 4px 0 var(--sh); transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sh); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--sh); }
+.btn.primary { background: var(--blue); color: var(--blue-ink); }
+.btn.ghost { background: var(--card); color: var(--ink); }
+.btn.ghost.is-on { background: var(--yellow); color: #141a2e; }
+.btn.dark { background: var(--ink); color: var(--bg); }
+.btn.wide { width: 100%; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: 2px 2px 0 var(--sh); }
+.spin { width: 18px; height: 18px; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- forms ---------- */
+label, .lbl { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+input, select { width: 100%; min-height: 50px; background: var(--bg); border: 2px solid var(--bd); border-radius: 12px; padding: 10px 14px; font-size: 16px; }
+input::placeholder { color: var(--mut); opacity: 0.85; }
+.field { margin-bottom: 20px; border: 0; padding: 0; min-width: 0; }
+fieldset.field { margin-inline: 0; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chip { min-height: 44px; padding: 0 14px; border-radius: 99px; border: 2px solid var(--bd); background: var(--card); font-size: 14.5px; font-weight: 500; transition: background 0.15s; }
+.chip:hover { background: var(--soft); }
+.chip[aria-pressed='true'] { background: var(--yellow); color: #141a2e; }
+
+/* ---------- feedback ---------- */
+.err { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bad-bg); color: var(--bad); border: 2px solid var(--bad); font-size: 15px; font-weight: 500; }
+.err.show { display: block; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; opacity: 0; transition: all 0.25s var(--ease); pointer-events: none; z-index: 50; font-weight: 500; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

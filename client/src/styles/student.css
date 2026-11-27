@@ -1,0 +1,32 @@
+/**
+ * STUDENT CHARACTER ANIMATIONS
+ * ============================
+ *
+ * Pure-CSS animation of the illustrated student (components/student/Student.jsx). The component
+ * only sets a `mood-*` class; everything that moves is defined here:
+ *
+ *  - blink       : the eyes close briefly every few seconds (all moods).
+ *  - bob         : a very slight head bob so the character feels alive when idle/listening.
+ *  - tilt        : while "listening" the head tilts a little, like someone paying attention.
+ *  - talk        : while "speaking" the mouth opens and closes.
+ *  - glance      : while "thinking" the pupils look up and to the side.
+ *
+ * Reduced motion: base.css turns animations off globally for users who prefer it; the static
+ * poses (eyebrows, mouth shape) still communicate the mood.
+ *
+ * Use cases
+ * ---------
+ *  - Making the AI feel like a person reacting to you, which is the heart of the experience.
+ */
+.student { display: block; width: 100%; height: auto; overflow: visible; }
+.student .head { transform-origin: 120px 190px; animation: bob 4.2s ease-in-out infinite; transition: transform 0.4s var(--ease); }
+.student .eyes { transform-origin: 120px 120px; animation: blink 5.5s infinite; }
+.student .pupil { transition: transform 0.3s var(--ease); }
+.student.mood-listening .head { transform: rotate(-3deg); animation: none; }
+.student.mood-thinking .pupil { transform: translate(4px, -5px); }
+.student.mood-thinking .head { transform: rotate(2deg); animation: none; }
+.student .mouth-talk { transform-origin: 120px 153px; animation: talk 0.32s ease-in-out infinite alternate; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes talk { from { transform: scale(1, 0.35); } to { transform: scale(1.1, 1.15); } }
