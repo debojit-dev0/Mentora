@@ -33,7 +33,8 @@ import { traced } from '../logger.js';
  */
 export const createApp = traced('createApp', function createApp() {
   const app = express();
-  app.set('trust proxy', true); // behind Cloud Run's proxy: req.ip is the real client address
+  // Trust only Cloud Run's proxy: req.ip is then the address it saw, not one the client put in X-Forwarded-For.
+  app.set('trust proxy', config.server.trustProxyHops);
   app.use('/api/admin', createAdminRouter());
   app.use('/api/visual', createVisualRouter());
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));

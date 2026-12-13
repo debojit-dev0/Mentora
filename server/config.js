@@ -53,6 +53,12 @@ const config = Object.freeze({
     clientDistRelative: '../../client/dist',
     /** WebSocket path the browser connects to. */
     wsPath: '/ws',
+    /**
+     * Number of proxies in front of the app (Cloud Run's front end = 1). req.ip, used by the admin
+     * login and visual rate limits, is read from X-Forwarded-For counting this many hops from the
+     * right. `true` would trust every entry, including one the client sends itself.
+     */
+    trustProxyHops: env.TRUST_PROXY_HOPS === undefined ? 1 : Number(env.TRUST_PROXY_HOPS),
   },
 
   auth: {
