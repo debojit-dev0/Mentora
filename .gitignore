@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+client/dist/
+
+# Secrets: never commit these (GEMINI_API_KEY, ADMIN_PASSWORD).
+# `gcloud run deploy --source .` also skips files listed here when uploading.
+.env
+.env.local
+.env.*.local
+
+# Sessions saved by the local file store (learners' names and transcripts)
+data/
+
+# Logs and OS files
+*.log
+.DS_Store
