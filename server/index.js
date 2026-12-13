@@ -18,7 +18,7 @@ import { handleConnection } from './live/handler.js';
 import { info } from './logger.js';
 
 const server = http.createServer(createApp());
-const wss = new WebSocketServer({ server, path: config.server.wsPath });
+const wss = new WebSocketServer({ server, path: config.server.wsPath, maxPayload: config.server.wsMaxPayloadBytes });
 wss.on('connection', handleConnection);
 
 server.listen(config.server.port, () => {

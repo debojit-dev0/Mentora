@@ -59,6 +59,11 @@ const config = Object.freeze({
      * right. `true` would trust every entry, including one the client sends itself.
      */
     trustProxyHops: env.TRUST_PROXY_HOPS === undefined ? 1 : Number(env.TRUST_PROXY_HOPS),
+    /**
+     * Largest WebSocket message accepted, in bytes. The browser sends ~2 KB audio frames and small JSON
+     * messages; without a limit `ws` accepts up to 100 MB per message, held in memory.
+     */
+    wsMaxPayloadBytes: 1024 * 1024,
   },
 
   auth: {
