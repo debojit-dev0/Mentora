@@ -39,6 +39,12 @@ export const createApp = traced('createApp', function createApp() {
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
   app.get('/healthz', (_req, res) => res.json({ ok: true, models: config.models }));
 
+  // Keep the admin panel out of search results (it is served by the same index.html as the app).
+  app.use('/admin', (_req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+
   const here = path.dirname(fileURLToPath(import.meta.url));
   const dist = path.resolve(here, config.server.clientDistRelative);
   if (fs.existsSync(dist)) {
